@@ -1,54 +1,126 @@
-# Remotion video
+<div align="center">
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+# 🎬 Programmatic Video & 3D Motion Graphics Portfolio
 
-Welcome to your Remotion project!
+**Code-driven anime short videos, real-time Three.js 3D worlds, and synced karaoke motion graphics built with Remotion, React & TypeScript.**
 
-## Commands
+[![Remotion](https://img.shields.io/badge/Remotion-4.0-0B84F3?style=for-the-badge&logo=react&logoColor=white)](https://www.remotion.dev/)
+[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-3D_WebGL-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![License](https://img.shields.io/badge/Format-9:16_Shorts_%26_16:9-F59E0B?style=for-the-badge)](#compositions-showcase)
 
-**Install Dependencies**
+</div>
 
-```console
-npm i --loglevel=error
+---
+
+## ✨ Visual Showcase
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/previews/kyoani-3d-bridge.jpg" alt="Kyoto Animation 3D Bridge" width="220" /><br />
+      <b>KyotoAnimation3D</b><br />
+      <sub>Full 3D Three.js Uji Bridge & River</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/previews/kyoani-3d-violet.jpg" alt="Kyoto Animation 3D Gallery & Typewriter" width="220" /><br />
+      <b>KyotoAnimation3D</b><br />
+      <sub>3D Gallery + Brass Typewriter</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/previews/mushoku-v2-hook.jpg" alt="Mushoku Tensei V2 3D Hook" width="220" /><br />
+      <b>MushokuTenseiV2</b><br />
+      <sub>3D Arcane Rings + Title Slam</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/previews/mushoku-v2-cutin.jpg" alt="Mushoku Tensei V2 Manga Cut-In" width="220" /><br />
+      <b>MushokuTenseiV2</b><br />
+      <sub>Diagonal Manga Cut-In Panels</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🎥 Watch Demo
+
+> **Tip untuk kamu (pemilik repo):** Klik tombol **Edit (✏️)** pada file `README.md` ini di web GitHub, lalu **drag & drop** file `out/MushokuTenseiShort-github.mp4` (6,16 MB) tepat menggantikan baris di bawah ini agar langsung berubah jadi video player yang bisa diputar di README!
+
+<!-- DRAG & DROP FILE MP4 (< 10 MB) DI SINI LEWAT EDITOR WEB GITHUB -->
+
+---
+
+## 🗂️ Compositions Showcase
+
+Semua video dikelola dalam satu repositori Remotion ([`src/Root.tsx`](src/Root.tsx)) dan dapat langsung dipreview secara interaktif melalui Remotion Studio:
+
+| Composition ID | Format & Durasi | Highlight Teknis & Gaya Visual |
+| :--- | :--- | :--- |
+| **`KyotoAnimation3D`** | `1080×1920` • `30fps` • **1m 53s** | **100% Real-Time Three.js 3D World Fly-Through:** Jembatan Uji 3D & sungai berombak, ruang Studio Kyoto 3D, visualisasi 3D literal (*Air*, *Cahaya*, *18 untaian Rambut 3D*, *tumpukan frame & jam lembur*, *grafik gaji tetap & sekolah animator*), Galeri Museum 3D berpilar + **mesin ketik kuningan 3D**, hingga **Gerbang Torii 3D & Sunrise**. Dilengkapi **247 karaoke word-captions** & BGM piano auto-ducking. |
+| **`MushokuTenseiV2`** | `1080×1920` • `30fps` • **1m 07s** | **Retention-Edited Anime Short:** 6 bahasa visual berbeda — 3D arcane rings, adegan hujan monokrom → tebasan cahaya diagonal, diegetic RPG HUD, **3 panel cut-in manga diagonal** (*Roxy, Sylphie, Eris*), halaman **Grimoire perkamen**, serta **142 karaoke word-captions** & 19 potongan voiceover multi-intonasi. |
+| **`MushokuTenseiShort`** | `1080×1920` • `30fps` • **1m 00s** | **6-Scene Multi-Transition Explainer:** Menggunakan `@remotion/transitions` (`wipe`, `slide`, `fade`), efek Ken Burns, partikel mana deterministik, lingkaran sihir SVG, dan 3 track audio sinkron. |
+| **`DemoAnimasi`** | `1920×1080` • `30fps` • **5s** | **Interactive Motion Starter:** Contoh komposisi dasar dengan `<Interactive.Div>`, `Easing.spring()`, dan props real-time di Remotion Studio. |
+
+---
+
+## 🛠️ Engineering Highlights
+
+- **Deterministic Frame-Driven 3D (`@remotion/three`):** Seluruh kamera 3D, gelombang air vertex (`64×64`), 18 kurva rambut 3D (`CatmullRomCurve3` + `TubeGeometry`), dan pencahayaan digerakkan murni oleh `useCurrentFrame()` (tanpa `useFrame()`) sehingga hasil render MP4 100% bebas *flicker*.
+- **Preloaded PBR & Poster Textures:** Memanfaatkan `delayRender()` / `continueRender()` serta procedural `CanvasTexture` (serat kayu & lantai marmer) agar seluruh tekstur 3D tampil tajam sejak frame 0.
+- **Word-Level Karaoke Captions (`@remotion/captions`):** Sinkronisasi milidetik per kata dengan *keyword color highlighting* tematik.
+- **Audio Architecture (`@remotion/media`):** Sistem *auto-ducking* BGM otomatis berdasarkan timestamp narasi, dipisahkan dalam `<Track>` terstruktur.
+
+---
+
+## 📁 Project Structure
+
+```text
+├── docs/previews/          # Rendered preview thumbnails for README
+├── public/
+│   ├── kyoani/             # Official KyoAni posters, 3D CGI refs, & audio tracks
+│   └── mushoku/            # Custom anime illustrations, cut-ins, & audio tracks
+└── src/
+    ├── Root.tsx            # Master registry of all video compositions
+    ├── Composition.tsx     # Starter interactive motion composition
+    ├── kyoani/             # KyotoAnimation3D (world3d/, Act3VisualStory3D, captions)
+    └── mushoku/            # MushokuTenseiShort (V1) & v2/ (3D + manga cut-ins + captions)
 ```
 
-**Start Preview**
+---
 
-```console
+## 🚀 Run Locally & Render
+
+### 1. Install Dependencies
+```bash
+npm install
+```
+
+### 2. Preview in Remotion Studio
+```bash
 npm run dev
 ```
+Buka `http://localhost:3000` untuk memilih komposisi, mengatur props, dan memutar preview real-time.
 
-**Render video**
+### 3. Render to Full HD MP4
+```bash
+# Render Kyoto Animation Full 3D
+npx remotion render KyotoAnimation3D out/KyotoAnimation3D.mp4 --gl=angle
 
-```console
-npx remotion render
+# Render Mushoku Tensei V2
+npx remotion render MushokuTenseiV2 out/MushokuTenseiV2.mp4 --gl=angle
+
+# Render Mushoku Tensei V1
+npx remotion render MushokuTenseiShort out/MushokuTenseiShort.mp4
 ```
 
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
+### 4. Compress MP4 for GitHub README (< 10 MB)
+```bash
+npx remotion ffmpeg -y -i out/MushokuTenseiShort.mp4 -vf "scale=540:960" -c:v libx264 -b:v 850k -maxrate 1000k -bufsize 1800k -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart out/MushokuTenseiShort-github.mp4
 ```
 
-## Docs
+---
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+<div align="center">
+  <sub>Crafted with ❤️ by <b>Kzmmjgm</b> • Powered by <b>Remotion & Three.js</b> • <b>#SobatWibu</b></sub>
+</div>
