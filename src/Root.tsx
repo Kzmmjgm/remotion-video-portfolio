@@ -6,10 +6,43 @@ import { KYOANI_FPS, KYOANI_TOTAL_FRAMES } from "./kyoani/kyoaniTimeline";
 import { MushokuTenseiShort } from "./mushoku/MushokuTenseiShort";
 import { MushokuTenseiV2 } from "./mushoku/v2/MushokuTenseiV2";
 import { V2_FPS, V2_TOTAL_FRAMES } from "./mushoku/v2/timelineData";
+import { Amv86LilasRaw } from "./amv86/Amv86LilasRaw";
+import {
+  AMV86_DEFAULT_AUDIO,
+  AMV86_FPS,
+  AMV86_TOTAL_FRAMES,
+} from "./amv86/amv86Timeline";
+import { Shorekeeper2D } from "./shorekeeper/Shorekeeper2D";
+import { SK_FPS, SK_TOTAL_FRAMES } from "./shorekeeper/shorekeeperTimeline";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="Amv86LilasRaw"
+        component={Amv86LilasRaw}
+        durationInFrames={AMV86_TOTAL_FRAMES}
+        fps={AMV86_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          audioSrc: AMV86_DEFAULT_AUDIO,
+          audioStartFromSec: 0,
+          username: "spearhead.86",
+          tagline: "SobatWibu",
+        }}
+      />
+      <Composition
+        id="Shorekeeper2D"
+        component={Shorekeeper2D}
+        durationInFrames={SK_TOTAL_FRAMES}
+        fps={SK_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          tagline: "SobatWibu",
+        }}
+      />
       <Composition
         id="KyotoAnimation3D"
         component={KyotoAnimation3D}
