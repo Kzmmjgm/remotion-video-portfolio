@@ -8,8 +8,22 @@
 [![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-3D_WebGL-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
-[![License](https://img.shields.io/badge/Format-9:16_Shorts_%26_16:9-F59E0B?style=for-the-badge)](#compositions-showcase)
+[![Format](https://img.shields.io/badge/Format-9:16_Shorts_%26_16:9-F59E0B?style=for-the-badge)](#compositions-showcase)
 
+</div>
+
+---
+
+## 🎥 Watch Demo
+
+<div align="center">
+  <a href="docs/demos/MushokuTenseiShort-github.mp4">
+    <img src="docs/previews/mushoku-demo.gif" alt="Mushoku Tensei Animated Demo Preview" width="280" />
+  </a>
+  <br /><br />
+  <a href="docs/demos/MushokuTenseiShort-github.mp4">
+    <img src="https://img.shields.io/badge/▶%20Watch%20Full%2060s%20Video%20With%20Audio-MP4%20(6.16%20MB)-0B84F3?style=for-the-badge" alt="Watch Full Video MP4" />
+  </a>
 </div>
 
 ---
@@ -43,14 +57,6 @@
 
 ---
 
-## 🎥 Watch Demo
-
-> **Tip untuk kamu (pemilik repo):** Klik tombol **Edit (✏️)** pada file `README.md` ini di web GitHub, lalu **drag & drop** file `out/MushokuTenseiShort-github.mp4` (6,16 MB) tepat menggantikan baris di bawah ini agar langsung berubah jadi video player yang bisa diputar di README!
-
-<!-- DRAG & DROP FILE MP4 (< 10 MB) DI SINI LEWAT EDITOR WEB GITHUB -->
-
----
-
 ## 🗂️ Compositions Showcase
 
 Semua video dikelola dalam satu repositori Remotion ([`src/Root.tsx`](src/Root.tsx)) dan dapat langsung dipreview secara interaktif melalui Remotion Studio:
@@ -76,7 +82,9 @@ Semua video dikelola dalam satu repositori Remotion ([`src/Root.tsx`](src/Root.t
 ## 📁 Project Structure
 
 ```text
-├── docs/previews/          # Rendered preview thumbnails for README
+├── docs/
+│   ├── demos/              # Compressed <10MB MP4 demo ready for GitHub
+│   └── previews/           # Animated GIF & rendered preview thumbnails for README
 ├── public/
 │   ├── kyoani/             # Official KyoAni posters, 3D CGI refs, & audio tracks
 │   └── mushoku/            # Custom anime illustrations, cut-ins, & audio tracks
@@ -114,7 +122,7 @@ npx remotion render MushokuTenseiV2 out/MushokuTenseiV2.mp4 --gl=angle
 npx remotion render MushokuTenseiShort out/MushokuTenseiShort.mp4
 ```
 
-### 4. Compress MP4 for GitHub README (< 10 MB)
+### 4. Compress MP4 for GitHub (< 10 MB)
 ```bash
 npx remotion ffmpeg -y -i out/MushokuTenseiShort.mp4 -vf "scale=540:960" -c:v libx264 -b:v 850k -maxrate 1000k -bufsize 1800k -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart out/MushokuTenseiShort-github.mp4
 ```
