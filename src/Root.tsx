@@ -6,6 +6,13 @@ import { KYOANI_FPS, KYOANI_TOTAL_FRAMES } from "./kyoani/kyoaniTimeline";
 import { MushokuTenseiShort } from "./mushoku/MushokuTenseiShort";
 import { MushokuTenseiV2 } from "./mushoku/v2/MushokuTenseiV2";
 import { V2_FPS, V2_TOTAL_FRAMES } from "./mushoku/v2/timelineData";
+import { FrutigerAeroFullDesktop } from "./frutiger/FrutigerAeroFullDesktop";
+import {
+  FrutigerAeroFooter,
+  FrutigerAeroHero,
+  FrutigerAeroNowPlaying,
+  FrutigerAeroToolbox,
+} from "./frutiger/FrutigerAeroComps";
 import { Amv86LilasRaw } from "./amv86/Amv86LilasRaw";
 import {
   AMV86_DEFAULT_AUDIO,
@@ -18,6 +25,60 @@ import { SK_FPS, SK_TOTAL_FRAMES } from "./shorekeeper/shorekeeperTimeline";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="FrutigerAeroFullDesktop"
+        component={FrutigerAeroFullDesktop}
+        durationInFrames={120}
+        fps={12}
+        width={1120}
+        height={1840}
+        defaultProps={{
+          theme: "light",
+        }}
+      />
+      <Composition
+        id="FrutigerAeroFullDesktopDark"
+        component={FrutigerAeroFullDesktop}
+        durationInFrames={120}
+        fps={12}
+        width={1120}
+        height={1840}
+        defaultProps={{
+          theme: "dark",
+        }}
+      />
+      <Composition
+        id="FrutigerAeroHero"
+        component={FrutigerAeroHero}
+        durationInFrames={100}
+        fps={20}
+        width={1200}
+        height={460}
+      />
+      <Composition
+        id="FrutigerAeroNowPlaying"
+        component={FrutigerAeroNowPlaying}
+        durationInFrames={80}
+        fps={20}
+        width={960}
+        height={230}
+      />
+      <Composition
+        id="FrutigerAeroToolbox"
+        component={FrutigerAeroToolbox}
+        durationInFrames={1}
+        fps={20}
+        width={1200}
+        height={430}
+      />
+      <Composition
+        id="FrutigerAeroFooter"
+        component={FrutigerAeroFooter}
+        durationInFrames={80}
+        fps={20}
+        width={1200}
+        height={180}
+      />
       <Composition
         id="Amv86LilasRaw"
         component={Amv86LilasRaw}
